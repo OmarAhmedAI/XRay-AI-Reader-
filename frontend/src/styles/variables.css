@@ -1,0 +1,36 @@
+
+:root {
+  /* Brand Colors */
+  --color-primary: #173b57;
+  --color-primary-hover: #102d43;
+  --color-secondary: #16a6a1;
+
+  /* Backgrounds */
+  --color-background: #f5f7fa;
+  --color-surface: #ffffff;
+  --color-sidebar: #ffffff;
+
+  /* Text */
+  --color-text-primary: #172b3a;
+  --color-text-secondary: #718096;
+  --color-text-muted: #9aa8b5;
+
+  /* Borders */
+  --color-border: #e7edf2;
+
+  /* Status */
+  --color-success: #16865b;
+  --color-warning: #d99025;
+  --color-danger: #d94c4c;
+
+  /* Shadows */
+  --shadow-card: 0 2px 12px rgba(23, 59, 87, 0.04);
+
+  /* Layout */
+  --sidebar-width: 250px;
+
+  /* Border Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+}
