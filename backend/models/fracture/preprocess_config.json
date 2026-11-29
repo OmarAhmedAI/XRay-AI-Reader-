@@ -1,0 +1,30 @@
+{
+  "image_size": 256,
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "color_mode": "RGB",
+  "resize_policy": "resize_shorter_side_then_center_pad_to_square",
+  "training_augmentation": {
+    "horizontal_flip": false,
+    "vertical_flip": false,
+    "random_affine_degrees": 5,
+    "translate": [
+      0.03,
+      0.03
+    ],
+    "scale": [
+      0.95,
+      1.05
+    ],
+    "brightness": 0.05,
+    "contrast": 0.1
+  }
+}

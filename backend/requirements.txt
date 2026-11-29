@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic
+Pillow
+numpy
+torch
+torchvision
+timm
+pytest
+httpx

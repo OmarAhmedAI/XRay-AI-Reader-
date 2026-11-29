@@ -1,0 +1,15 @@
+{
+  "test_loss": 0.46594382954467706,
+  "accuracy": 0.9222462203023758,
+  "precision": 0.8619246861924686,
+  "recall_sensitivity": 0.9856459330143541,
+  "specificity": 0.8700787401574803,
+  "f1": 0.9196428571428571,
+  "roc_auc": 0.9870022228082734,
+  "tn": 221,
+  "fp": 33,
+  "fn": 3,
+  "tp": 206,
+  "threshold": 0.5,
+  "positive_class": "fractured"
+}

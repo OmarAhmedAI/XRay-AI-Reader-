@@ -1,7 +1,0 @@
-fastapi
-uvicorn[standard]
-pydantic
-torch
-numpy
-pytest
-httpx

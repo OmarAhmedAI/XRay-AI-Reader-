@@ -1,0 +1,10 @@
+{
+  "class_to_idx": {
+    "fractured": 0,
+    "not fractured": 1
+  },
+  "idx_to_class": {
+    "0": "fractured",
+    "1": "not fractured"
+  }
+}
