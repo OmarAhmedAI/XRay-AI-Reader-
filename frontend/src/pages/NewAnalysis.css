@@ -185,3 +185,122 @@
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+
+.field-hint {
+  margin-top: 8px;
+  color: var(--color-text-muted);
+  font-size: 11px;
+}
+
+.analysis-error {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid #f2cccc;
+  border-radius: var(--radius-md);
+  background: #fff5f5;
+  color: var(--color-danger);
+  font-size: 13px;
+}
+
+.result-card {
+  padding: 26px;
+  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.result-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-success);
+}
+
+.result-heading h2 {
+  color: var(--color-text-primary);
+  font-size: 17px;
+}
+
+.result-class {
+  margin: 24px 0;
+  font-size: 25px;
+  font-weight: 700;
+  text-transform: capitalize;
+  color: var(--color-primary);
+}
+
+.probability-row,
+.class-probability {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.probability-track {
+  height: 10px;
+  margin: 12px 0 22px;
+  overflow: hidden;
+  background: #eaf0f4;
+  border-radius: 20px;
+}
+
+.probability-fill {
+  height: 100%;
+  background: var(--color-secondary);
+  border-radius: inherit;
+  transition: width 0.4s ease;
+}
+
+.class-probabilities {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.class-probability span {
+  color: var(--color-text-secondary);
+  text-transform: capitalize;
+}
+
+.safety-message {
+  display: flex;
+  gap: 12px;
+  padding: 16px;
+  background: #eaf5f2;
+  border-radius: var(--radius-md);
+  color: #24765f;
+}
+
+.safety-message strong {
+  font-size: 13px;
+}
+
+.safety-message p {
+  margin-top: 7px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.result-note {
+  margin-top: 16px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.loading-spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, UploadFile, File, HTTPException
-
+from fastapi.middleware.cors import CORSMiddleware
 from app.validation import validate_image
 from app.inference import FracturePredictor
 from app.safety import build_safe_response
@@ -27,6 +27,13 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="XRay AI Reader API",
               description="Backend API for X-ray fracture classification",version="1.0.0",lifespan=lifespan)
+
+app.add_middleware(CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+    ],
+    allow_credentials=True,allow_methods=["*"],allow_headers=["*"],)
 
 
 @app.get("/")

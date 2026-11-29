@@ -1,0 +1,41 @@
+
+.reports-page {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.reports-page .empty-state {
+  min-height: 350px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 35px;
+  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+
+.reports-page .empty-icon {
+  width: 65px;
+  height: 65px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 20px;
+  background: #eaf2f7;
+  color: var(--color-primary);
+  border-radius: 18px;
+}
+
+.reports-page h2 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.reports-page p:not(.page-description):not(.page-eyebrow) {
+  max-width: 380px;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  line-height: 1.7;
+}
