@@ -1,187 +1,116 @@
-# XRay AI Reader
+# Imaging Reader — AI Medical Chest X-Ray Triage System
 
-**AI-powered bone fracture detection from X-ray images using Deep Learning.**
+An end-to-end, bilingual (**English & Arabic**) AI-assisted educational and clinical triage-support system combining structured patient intake, PyTorch chest X-ray classification, verifiable Medical RAG with citation validation, safety-guarded explanation generation, LangGraph orchestration, a FastAPI backend, and a responsive web dashboard.
 
-## Overview
-
-XRay AI Reader is a medical AI project that analyzes X-ray images and predicts whether a bone fracture is present.
-
-The system uses a trained **Swin Transformer V2-Tiny** model to classify uploaded X-ray images into two categories:
-
-- **Fractured**
-- **Not Fractured**
-
-The project combines a React frontend, a FastAPI backend, and a PyTorch deep learning model to provide an integrated image classification workflow.
-
-> **Disclaimer:** This project is intended for educational and research purposes only. Its predictions are not medical diagnoses and must not replace professional medical evaluation.
-
-## How It Works
-
-1. The user uploads an X-ray image through the frontend.
-2. The backend validates the uploaded image.
-3. The image is preprocessed using the same transformations applied during model training.
-4. The Swin Transformer model analyzes the image and generates class probabilities.
-5. The API returns the predicted class, probabilities, and safety messages.
-6. The frontend displays the result to the user.
-
-## Technology Stack
-
-| Component | Technologies |
-|---|---|
-| Frontend | React, Vite |
-| Backend | Python, FastAPI |
-| Deep Learning | PyTorch, TorchVision, timm |
-| Image Processing | Pillow, NumPy |
-| Testing | Pytest, HTTPX |
-
-## AI Model
-
-- **Architecture:** Swin Transformer V2-Tiny
-- **Input size:** 256 × 256 RGB
-- **Output:** Binary classification
-- **Classes:** Fractured (0), Not Fractured (1)
-- **Inference device:** CPU
-
-### Model Evaluation
-
-The model achieved the following results on its test dataset:
-
-| Metric | Score |
-|---|---:|
-| Accuracy | 92.22% |
-| Precision | 86.19% |
-| Recall | 98.56% |
-| Specificity | 87.01% |
-| F1-Score | 91.96% |
-| ROC-AUC | 0.9870 |
-
-These metrics describe performance on the evaluation dataset and do not guarantee real-world clinical accuracy.
-
-## Project Structure
-
-```text
-XRay-AI-Reader/
-├── backend/
-│   ├── app/
-│   │   ├── main.py
-│   │   ├── inference.py
-│   │   ├── validation.py
-│   │   └── safety.py
-│   ├── models/
-│   │   └── fracture/
-│   ├── tests/
-│   └── requirements.txt
-│
-├── frontend/
-│   ├── public/
-│   ├── src/
-│   └── package.json
-│
-└── README.md
-```
-
-## Getting Started
-
-### Prerequisites
-
-- Python 3.12+
-- Node.js and npm
-- Git
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/OmarAhmedAI/XRay-AI-Reader-.git
-cd XRay-AI-Reader-
-```
-
-### 2. Set Up the Backend
-
-```bash
-cd backend
-python -m venv .venv
-```
-
-Activate the environment on Windows:
-
-```powershell
-.venv\Scripts\activate
-```
-
-Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-### 3. Add the Model Checkpoint
-
-The trained model checkpoint is not included in the repository because it exceeds GitHub's standard file-size limit.
-
-Obtain `swinv2_tiny_bfmrx_best.pth` from the project team and place it in:
-
-```text
-backend/models/fracture/swinv2_tiny_bfmrx_best.pth
-```
-
-### 4. Run the Backend
-
-From the `backend` directory:
-
-```bash
-uvicorn app.main:app --reload
-```
-
-API documentation:
-
-`http://127.0.0.1:8000/docs`
-
-### 5. Run the Frontend
-
-Open another terminal:
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-Open the local URL displayed by Vite, usually:
-
-`http://localhost:5173`
-
-## API Endpoints
-
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/` | API status |
-| GET | `/health` | Health check |
-| POST | `/validate-image` | Validate an uploaded image |
-| POST | `/predict` | Classify an X-ray image |
-
-The `/predict` endpoint accepts an image using `multipart/form-data` and returns the predicted class, fracture probability, class probabilities, and safety messages.
-
-## Testing
-
-Backend tests cover image validation, model loading, prediction, and API functionality.
-
-Run the tests from the `backend` directory:
-
-```bash
-python -m pytest -v
-```
-
-**Current status:** 9 tests passing.
-
-## Team
-
-| Member | Responsibility |
-|---|---|
-| Peter Raafat | Architecture, LangGraph, UI, and integration |
-| Omar Ahmed | Dataset, PyTorch model, evaluation, and SHAP |
-| Omar Alropy | FastAPI, validation, prediction, and deterministic safety |
-| Youssef Abo Hatab | Intake Agent, Medical RAG, citations, and response safeguards |
+> **Medical Disclaimer:** This system is an AI-assisted educational and clinical decision-support tool, **NOT** an autonomous medical diagnostic system. Reference CNN scope is pediatric chest X-rays (ages 1–5, `NORMAL` vs. `PNEUMONIA` only).
 
 ---
 
-**XRay AI Reader — AI-assisted bone fracture classification from X-ray images.**
+## System Architecture
+
+```
+Web UI (frontend/) ──► FastAPI Backend (backend/) ──► LangGraph Orchestrator (orchestrator/)
+                                                                │
+   ┌────────────────────────────────────────────────────────────┘
+   ▼
+[1. intake_agent/] ──► [2. cnn_model/] ──► [3. medical_rag/] ──► [4. explainer_agent/]
+   EN/AR Intake &         PyTorch CNN         ChromaDB +            Bilingual Summary,
+   Emergency Check        (NORMAL/PNEUMONIA)  Citation Validation   Limitations & Next Step
+```
+
+### Project Modules
+
+- [`intake_agent/`](file:///d:/project%20excel/intake_agent/__init__.py) — Bilingual EN/AR clinical feature extraction, validation, and emergency symptom detection.
+- [`cnn_model/`](file:///d:/project%20excel/cnn_model/__init__.py) — PyTorch `ChestXRayCNN` / `ResNet18`, leakage-free `train`/`val`/`test` validation, training-only augmentation, evaluation metrics, and `ChestXRayPredictor`.
+- [`medical_rag/`](file:///d:/project%20excel/medical_rag/__init__.py) — PyMuPDF ingestion, multilingual SentenceTransformers (`paraphrase-multilingual-MiniLM-L12-v2`), persistent ChromaDB store (91 chunks from 7 verifiable sources), strict citation validation, and clinical safeguards.
+- [`explainer_agent/`](file:///d:/project%20excel/explainer_agent/__init__.py) — Bilingual structured explanation generator with conflict detection, low-confidence warnings, and deterministic safety fallback.
+- [`integration/`](file:///d:/project%20excel/integration/__init__.py) — Unified Pydantic v2 contracts (`CNNPredictorProtocol`, `CNNPredictionResult`, `TriagePipelineResponse`).
+- [`orchestrator/`](file:///d:/project%20excel/orchestrator/__init__.py) — Compiled `langgraph.graph.StateGraph` with conditional routing, per-node execution tracing, emergency preservation, and `model_unavailable` handling when no checkpoint is present.
+- [`backend/`](file:///d:/project%20excel/backend/__init__.py) — FastAPI REST API (`/api/v1/health`, `/api/v1/triage`, `/api/v1/intake`, `/api/v1/history`, `/docs`).
+- [`frontend/`](file:///d:/project%20excel/frontend/index.html) — Responsive English/Arabic (LTR/RTL) medical triage dashboard.
+
+---
+
+## Quick Start
+
+### 1. Installation
+
+```bash
+pip install -r requirements.txt
+cp .env.example .env
+```
+
+### 2. Build the Medical RAG Knowledge Base
+
+```bash
+python scripts/fetch_medical_sources.py
+python scripts/build_knowledge_base.py --reindex
+```
+
+### 3. Add the Trained CNN Checkpoint (from Google Colab)
+
+Copy `best_model.pt` from `Google Drive/MyDrive/ImagingReader/models/best_model.pt` to `data/checkpoints/best_model.pt` (or set `CHEST_XRAY_CHECKPOINT_PATH`).
+To train on Colab T4 GPU, see [docs/colab_training_guide.md](file:///d:/project%20excel/docs/colab_training_guide.md).
+
+### 4. Run Backend & React Frontend (Live Demo)
+
+**Terminal 1 — FastAPI Backend (`http://localhost:8000`):**
+
+```bash
+uvicorn backend.app:app --host 0.0.0.0 --port 8000
+```
+
+**Terminal 2 — React + Vite Dashboard (`http://localhost:5173`):**
+
+```bash
+cd frontend_react
+npm.cmd install
+npm.cmd run dev
+```
+
+- **React Live Demo URL:** `http://localhost:5173/` (proxies `/api` to `http://127.0.0.1:8000`)
+- **FastAPI Built-In Static UI:** `http://localhost:8000/`
+- **Swagger / OpenAPI Docs:** `http://localhost:8000/docs`
+
+Key environment variables (`.env.example`):
+- `CHEST_XRAY_CHECKPOINT_PATH=checkpoints/best_model.pt`
+- `TORCH_DEVICE=cpu`
+- `CORS_ORIGINS=http://localhost:8000,http://127.0.0.1:8000,http://localhost:5173,http://127.0.0.1:5173`
+- `HF_HUB_OFFLINE=1` (after initial Hugging Face model download)
+
+### 5. Run Complete Test Suite & Held-Out Evaluation
+
+```bash
+# Set HF_HUB_OFFLINE=1 if running offline after initial model download
+python -m pytest --capture=sys -p no:faulthandler -v
+
+# Re-run held-out CNN evaluation on the 624-image Kaggle test split
+python scripts/evaluate_real_checkpoint.py --data-dir data/raw/chest_xray --verify-api
+```
+
+### Held-Out CNN Evaluation Summary (`2026-11-30`)
+
+Evaluated `checkpoints/best_model.pt` (`chest_xray_cnn`, `224x224` RGB ImageNet normalization, `0 -> NORMAL`, `1 -> PNEUMONIA`) on the official 624-image Kaggle `test/` split (`234 NORMAL`, `390 PNEUMONIA`):
+- **Accuracy:** `82.85%` | **ROC-AUC:** `0.9303` | **Pneumonia Recall:** `78.46%` | **Specificity:** `90.17%` | **Pneumonia Precision:** `93.01%` | **F1 (Binary):** `0.8512`
+- **Confusion Matrix (`[[TN, FP], [FN, TP]]`):** `[[211, 23], [84, 306]]` (**84 false negatives**, **23 false positives**)
+- **Limitations:** Pediatric cohort (ages 1–5) and two-class scope (`NORMAL` vs. `PNEUMONIA`) only; softmax confidence is not diagnostic certainty, and external clinical validation is still required. Full details in [docs/model_evaluation_report.md](file:///d:/project%20excel/docs/model_evaluation_report.md).
+
+---
+
+## Documentation Index
+
+- [docs/architecture.md](file:///d:/project%20excel/docs/architecture.md)
+- [docs/api_documentation.md](file:///d:/project%20excel/docs/api_documentation.md)
+- [docs/model_evaluation_report.md](file:///d:/project%20excel/docs/model_evaluation_report.md)
+- [docs/medical_rag.md](file:///d:/project%20excel/docs/medical_rag.md)
+- [docs/security.md](file:///d:/project%20excel/docs/security.md)
+- [docs/testing_report.md](file:///d:/project%20excel/docs/testing_report.md)
+- [docs/deployment_guide.md](file:///d:/project%20excel/docs/deployment_guide.md)
+- [docs/user_guide.md](file:///d:/project%20excel/docs/user_guide.md)
+- [docs/medical_rag_architecture.md](file:///d:/project%20excel/docs/medical_rag_architecture.md)
+- [docs/cnn_model_report.md](file:///d:/project%20excel/docs/cnn_model_report.md)
+- [docs/colab_training_guide.md](file:///d:/project%20excel/docs/colab_training_guide.md)
+- [docs/explainer_agent_architecture.md](file:///d:/project%20excel/docs/explainer_agent_architecture.md)
+- [docs/orchestrator_architecture.md](file:///d:/project%20excel/docs/orchestrator_architecture.md)
+- [docs/deployment_and_api_guide.md](file:///d:/project%20excel/docs/deployment_and_api_guide.md)
+- [docs/final_presentation_outline.md](file:///d:/project%20excel/docs/final_presentation_outline.md)
