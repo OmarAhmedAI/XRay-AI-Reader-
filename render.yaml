@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: imaging-reader-api
+    runtime: docker
+    plan: standard # 2 GB RAM, 1 CPU ($25/mo) - always-on, no sleep, required for PyTorch + SentenceTransformers
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/v1/health
+    disk:
+      name: imaging-reader-data
+      mountPath: /var/data
+      sizeGB: 1 # $0.25/mo persistent storage for ChromaDB
+    envVars:
+      - key: CHEST_XRAY_CHECKPOINT_PATH
+        value: /app/checkpoints/best_model.pt
+      - key: CHROMA_PERSIST_DIR
+        value: /var/data/chroma_db
+      - key: TORCH_DEVICE
+        value: cpu
+      - key: HF_HUB_OFFLINE
+        value: "1"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COOKIE_SAMESITE
+        value: none
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: MAX_UPLOAD_MB
+        value: "15"
+      - key: CORS_ORIGINS
+        sync: false # Set to https://<your-vercel-app>.vercel.app after deploying frontend
