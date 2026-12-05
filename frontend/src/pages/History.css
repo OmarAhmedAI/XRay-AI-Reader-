@@ -1,19 +1,25 @@
-
 .history-page {
   max-width: 1400px;
   margin: 0 auto;
 }
 
 .history-toolbar {
-  margin-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
 }
 
 .history-search {
   display: flex;
   align-items: center;
   gap: 12px;
-  max-width: 400px;
-  padding: 12px 16px;
+  flex: 1;
+  min-width: 260px;
+  max-width: 460px;
+  padding: 11px 16px;
   background: white;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
@@ -28,8 +34,170 @@
   font-size: 13px;
 }
 
+.history-filters {
+  display: inline-flex;
+  gap: 6px;
+  padding: 4px;
+  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.history-filters button {
+  padding: 7px 14px;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.history-filters button.active {
+  background: var(--color-primary);
+  color: white;
+}
+
+.history-error {
+  padding: 14px;
+  margin-bottom: 16px;
+  border-radius: var(--radius-sm);
+  background: #fff2f2;
+  color: var(--color-danger);
+  font-size: 13px;
+}
+
+.history-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 18px;
+}
+
+.history-card {
+  padding: 20px;
+  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  cursor: pointer;
+  transition: 0.15s ease;
+}
+
+.history-card:hover {
+  border-color: var(--color-secondary);
+  transform: translateY(-1px);
+}
+
+.history-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.history-modality {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #e6f3f9;
+  color: var(--color-primary);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.history-card-top h3 {
+  font-size: 14px;
+  color: var(--color-text-primary);
+  word-break: break-all;
+}
+
+.history-score {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.history-pred {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.history-pred strong {
+  text-transform: capitalize;
+  font-size: 15px;
+  color: var(--color-secondary);
+}
+
+.tag-warn {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #fff7e6;
+  color: #b4690e;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.tag-urgent {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #fff2f2;
+  color: var(--color-danger);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.history-preview {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  line-height: 1.55;
+}
+
+.history-card-foot {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid #f1f5f9;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+
+.history-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-view {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #eaf2f7;
+  color: var(--color-primary);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.btn-delete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: #fff2f2;
+  color: var(--color-danger);
+}
+
 .empty-state {
-  min-height: 350px;
+  min-height: 320px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -39,6 +207,7 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   text-align: center;
+  gap: 10px;
 }
 
 .empty-icon {
@@ -46,7 +215,7 @@
   height: 65px;
   display: grid;
   place-items: center;
-  margin-bottom: 20px;
+  margin-bottom: 10px;
   background: #eaf2f7;
   color: var(--color-primary);
   border-radius: 18px;
@@ -54,7 +223,6 @@
 
 .empty-state h2 {
   font-size: 18px;
-  margin-bottom: 10px;
 }
 
 .empty-state p {
@@ -62,4 +230,14 @@
   color: var(--color-text-secondary);
   font-size: 13px;
   line-height: 1.7;
+}
+
+.loading-spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }

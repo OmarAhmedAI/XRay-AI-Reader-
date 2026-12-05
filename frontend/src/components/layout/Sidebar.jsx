@@ -1,4 +1,3 @@
-
 import {
   LayoutDashboard,
   PlusCircle,
@@ -15,7 +14,7 @@ const navigationItems = [
   { label: "Dashboard", icon: LayoutDashboard, path: "/" },
   { label: "New Analysis", icon: PlusCircle, path: "/new-analysis" },
   { label: "Previous Analyses", icon: History, path: "/history" },
-  { label: "Reports", icon: FileText, path: "/reports" },
+  { label: "Reports & RAG", icon: FileText, path: "/reports" },
 ];
 
 function Sidebar() {
@@ -28,7 +27,7 @@ function Sidebar() {
 
         <div>
           <h2>XRay AI</h2>
-          <span>Medical Assistant</span>
+          <span>Unified Triage Platform</span>
         </div>
       </div>
 
@@ -37,7 +36,6 @@ function Sidebar() {
 
         {navigationItems.map((item) => {
           const Icon = item.icon;
-
           return (
             <NavLink
               key={item.path}
@@ -55,10 +53,13 @@ function Sidebar() {
       </nav>
 
       <div className="sidebar-bottom">
-        <button className="nav-item">
+        <NavLink
+          to="/settings"
+          className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}
+        >
           <Settings size={19} />
-          <span>Settings</span>
-        </button>
+          <span>System &amp; Settings</span>
+        </NavLink>
       </div>
     </aside>
   );

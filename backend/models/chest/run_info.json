@@ -1,0 +1,156 @@
+{
+  "dataset": "paultimothymooney/chest-xray-pneumonia",
+  "config": {
+    "SEED": 42,
+    "IMG_SIZE": 224,
+    "BATCH": 32,
+    "EPOCHS_CNN": 15,
+    "EPOCHS_HEAD": 5,
+    "EPOCHS_FT": 8,
+    "FT_LAYERS": 30,
+    "WEIGHTS": "imagenet"
+  },
+  "versions": {
+    "tensorflow": "2.21.0",
+    "python": "3.13.18"
+  },
+  "data": {
+    "images_total_after_cleaning": 5830,
+    "dev_images_removed_as_duplicates": 26,
+    "train": 4171,
+    "val": 1035,
+    "test": 624,
+    "pct_pneumonia": {
+      "train": 74.17885399184848,
+      "val": 73.81642512077295,
+      "test": 62.5
+    },
+    "class_weights": {
+      "NORMAL": 1.936397400185701,
+      "PNEUMONIA": 0.6740465416936006
+    },
+    "patient_id_parsed_fraction": 1.0
+  },
+  "selection": {
+    "best_model": "MobileNetV2",
+    "criterion": "validation ROC-AUC"
+  },
+  "thresholds_chosen_on_validation": {
+    "0.5": 0.5,
+    "youden": 0.5593047142028809,
+    "sens95": 0.704688310623169
+  },
+  "best_model_test_metrics": {
+    "0.5": {
+      "val_auc": 0.9940350843299008,
+      "test_auc": 0.9687595879903572,
+      "test_pr_auc": 0.9788682473183928,
+      "threshold": 0.5,
+      "accuracy": 0.8541666666666666,
+      "precision": 0.8187633262260128,
+      "sensitivity": 0.9846153846153847,
+      "specificity": 0.6367521367521367,
+      "f1": 0.8940628637951106,
+      "tn": 149.0,
+      "fp": 85.0,
+      "fn": 6.0,
+      "tp": 384.0
+    },
+    "youden": {
+      "val_auc": 0.9940350843299008,
+      "test_auc": 0.9687595879903572,
+      "test_pr_auc": 0.9788682473183928,
+      "threshold": 0.5593047142028809,
+      "accuracy": 0.8685897435897436,
+      "precision": 0.8347826086956521,
+      "sensitivity": 0.9846153846153847,
+      "specificity": 0.6752136752136753,
+      "f1": 0.9035294117647059,
+      "tn": 158.0,
+      "fp": 76.0,
+      "fn": 6.0,
+      "tp": 384.0
+    },
+    "sens95": {
+      "val_auc": 0.9940350843299008,
+      "test_auc": 0.9687595879903572,
+      "test_pr_auc": 0.9788682473183928,
+      "threshold": 0.704688310623169,
+      "accuracy": 0.8814102564102564,
+      "precision": 0.8542600896860987,
+      "sensitivity": 0.9769230769230769,
+      "specificity": 0.7222222222222222,
+      "f1": 0.9114832535885167,
+      "tn": 169.0,
+      "fp": 65.0,
+      "fn": 9.0,
+      "tp": 381.0
+    }
+  },
+  "best_model_test_bootstrap_ci_95": {
+    "0.5": {
+      "auc": [
+        0.9551547481243662,
+        0.9815479313299317
+      ],
+      "accuracy": [
+        0.8222067648663393,
+        0.8838629201680672
+      ],
+      "sensitivity": [
+        0.971291553712194,
+        0.9949241791428388
+      ],
+      "specificity": [
+        0.567220325630252,
+        0.6973911070780399
+      ]
+    },
+    "youden": {
+      "auc": [
+        0.9551547481243662,
+        0.9815479313299317
+      ],
+      "accuracy": [
+        0.8379210181716703,
+        0.8960482782225095
+      ],
+      "sensitivity": [
+        0.971291553712194,
+        0.9949241791428388
+      ],
+      "specificity": [
+        0.6058047454853602,
+        0.7358684680487615
+      ]
+    },
+    "sens95": {
+      "auc": [
+        0.9551547481243662,
+        0.9815479313299317
+      ],
+      "accuracy": [
+        0.8523556470297141,
+        0.909547585481561
+      ],
+      "sensitivity": [
+        0.9589032292143536,
+        0.9895294793104862
+      ],
+      "specificity": [
+        0.6599719626168224,
+        0.7832234195706482
+      ]
+    }
+  },
+  "all_models_test_auc": {
+    "SimpleCNN": 0.9398641244795092,
+    "MobileNetV2": 0.9687595879903572,
+    "DenseNet121": 0.9505478851632697
+  },
+  "train_minutes": {
+    "SimpleCNN": 119.46,
+    "MobileNetV2": 37.29,
+    "DenseNet121": 112.01
+  }
+}

@@ -7,5 +7,10 @@ numpy
 torch
 torchvision
 timm
+scikit-learn
+langgraph
+langchain-core
+h5py
 pytest
 httpx
+python-dotenv
