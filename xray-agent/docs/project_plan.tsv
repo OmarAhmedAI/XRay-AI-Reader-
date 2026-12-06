@@ -1,0 +1,21 @@
+M1 – Foundations & Contracts	Freeze data contracts with Member 2 (ClassificationResult, ShapResult)	owner:m1,owner:m2,contract,priority:high	Agree on docs/CONTRACTS.md: label names, probability semantics, SHAP sign convention, bbox format.\n\nDoD: both members sign off in the issue.
+M1 – Foundations & Contracts	Repository setup: branches, protection, CI, templates	owner:m1,type:infra	main + develop protected, PR template, issue templates, CI (ruff + pytest).\n\nDoD: CI green on first PR.
+M1 – Foundations & Contracts	System architecture diagram + ARCHITECTURE.md	owner:m1,type:docs	docs/architecture.svg and docs/ARCHITECTURE.md reviewed by all members.
+M1 – Foundations & Contracts	Dataset audit: NIH ChestX-ray14 + Fracture Multi-Region	owner:m2,type:data	Class balance, label noise, patient-level splits (use the official NIH train_val/test lists), image size/format.
+M1 – Foundations & Contracts	Mock backend so all members can develop in isolation	owner:m1,type:feature	Deterministic MockBackend implementing BaseBackend.
+M2 – Components in isolation	Chest X-ray multi-label classifier (14 findings)	owner:m2,type:feature,priority:high	Report per-label AUROC; calibrate per-label thresholds; export model_name/model_version.
+M2 – Components in isolation	Fracture binary classifier	owner:m2,type:feature	Report AUROC, sensitivity, specificity; document which body regions are covered.
+M2 – Components in isolation	SHAP pipeline -> normalised regions + optional heatmap PNG	owner:m2,type:feature,priority:high	Implement BaseBackend.explain() returning ShapResult (bbox normalised, signed shap_value).
+M2 – Components in isolation	Backend adapter: implement BaseBackend (or export precomputed JSON)	owner:m2,type:feature	Either python:<module>:<Class> or JSON files per docs/CONTRACTS.md.
+M2 – Components in isolation	LangGraph orchestrator (validate, route, classify, explain, guard, compose)	owner:m1,type:feature,priority:high	src/xray_agent/graph.py with traced nodes and error routing.
+M2 – Components in isolation	Explainer Agent (payload builder, LLM prompt, template fallback)	owner:m1,type:feature,priority:high	src/xray_agent/agents/explainer.py
+M2 – Components in isolation	Deterministic safety guard (forbidden language, numeric faithfulness, disclaimer)	owner:m1,type:feature	src/xray_agent/safety.py
+M2 – Components in isolation	Streamlit UI v1	owner:m1,type:feature	Upload, modality/language/threshold, SHAP overlay, trace, downloads.
+M3 – Integration & Evaluation	Integrate real Member 2 backend (XRAY_BACKEND=python:...)	owner:m1,owner:m2,priority:high	Run the contract tests against the real backend; fix mismatches.
+M3 – Integration & Evaluation	End-to-end test suite and CI coverage	owner:m1,type:test	Positive, no-finding, uncertain, SHAP-failure, invalid-image, contract-violation paths.
+M3 – Integration & Evaluation	Explainer faithfulness evaluation (LLM text vs SHAP payload)	owner:m1,type:test	Measure guard fallback rate and unsupported-claim rate on N images.
+M3 – Integration & Evaluation	Localisation sanity check: SHAP regions vs NIH BBox_List_2017 boxes	owner:m2,type:test	IoU / hit-rate on the subset of NIH images with ground-truth boxes.
+M3 – Integration & Evaluation	Performance and robustness (latency per node, large/corrupt images)	owner:m1,type:test	Use the trace to report p50/p95 per node.
+M4 – Documentation & Final Demo	Final README, user guide and limitations section	owner:m1,type:docs	Quickstart, config table, known limitations.
+M4 – Documentation & Final Demo	Final presentation and demo script	owner:m1,type:docs	docs/PRESENTATION.md -> slides; rehearse the demo; record a fallback video.
+M4 – Documentation & Final Demo	Release v1.0: tag, changelog, demo checklist	owner:m1,type:infra	Tag from main after all milestones close.
